@@ -1380,7 +1380,7 @@ async function startServer() {
       appType: "spa",
     });
     app.use(vite.middlewares);
-  } else {
+  } else if (!process.env.VERCEL) {
     const distPath = path.join(process.cwd(), "dist");
     app.use(express.static(distPath));
     app.get("*", (req, res) => {
@@ -1388,23 +1388,29 @@ async function startServer() {
     });
   }
 
-  const server = app.listen(PORT, "0.0.0.0", () => {
-    console.log(`AETHERIS server running on HTTP://localhost:${PORT}`);
-  });
+  if (!process.env.VERCEL) {
+    const server = app.listen(PORT, "0.0.0.0", () => {
+      console.log(`AETHERIS server running on HTTP://localhost:${PORT}`);
+    });
 
-  server.on("error", (error: any) => {
-    if (error.code === "EADDRINUSE") {
-      console.error(`\n[AETHERIS ERROR] Port ${PORT} is already in use!`);
-      console.error(`Please close any existing dev server or app running on port ${PORT}, or set a different PORT env variable.\n`);
-      process.exit(1);
-    } else {
-      console.error("[AETHERIS ERROR] Server failed to start:", error);
-      process.exit(1);
-    }
+    server.on("error", (error: any) => {
+      if (error.code === "EADDRINUSE") {
+        console.error(`\n[AETHERIS ERROR] Port ${PORT} is already in use!`);
+        console.error(`Please close any existing dev server or app running on port ${PORT}, or set a different PORT env variable.\n`);
+        process.exit(1);
+      } else {
+        console.error("[AETHERIS ERROR] Server failed to start:", error);
+        process.exit(1);
+      }
+    });
+  }
+}
+
+if (!process.env.VERCEL) {
+  startServer().catch((err) => {
+    console.error("\n[AETHERIS ERROR] Failed to start server:", err);
+    process.exit(1);
   });
 }
 
-startServer().catch((err) => {
-  console.error("\n[AETHERIS ERROR] Failed to start server:", err);
-  process.exit(1);
-});
+export default app;
