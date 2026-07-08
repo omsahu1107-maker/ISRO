@@ -1,0 +1,6 @@
+{
+  "name": "Aetheris OS",
+  "description": "High-fidelity orbital surveillance and decentralized planetary monitoring intelligence workstation powered by multi-agent AI and satellite telemetry networks.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
